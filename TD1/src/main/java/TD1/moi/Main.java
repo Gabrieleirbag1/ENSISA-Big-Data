@@ -26,7 +26,7 @@ public class Main {
 	private static final List<String> CODES = List.of("AF", "AS", "EU", "NA", "OC", "SA");
 
 	// continents.txt -> table (nom de pays ou code ISO) -> code continent
-	private static Map<String, String> loadContinents(File file) throws Exception {
+	static Map<String, String> loadContinents(File file) throws Exception {
 		Map<String, String> map = new HashMap<>();
 		for (String line : Files.readAllLines(file.toPath(), StandardCharsets.UTF_8)) {
 			String cont = null;
