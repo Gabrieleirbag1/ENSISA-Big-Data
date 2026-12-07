@@ -94,7 +94,6 @@ public class Main {
 				.filter(c -> c.length > Math.max(IDX_GHG, IDX_GDP))
 				.filter(c -> c[IDX_YEAR].equals("2018") || c[IDX_YEAR].equals("2022"))
 				.filter(c -> !c[IDX_COUNTRY].isBlank() && !c[IDX_GHG].isBlank() && !c[IDX_GDP].isBlank())
-				.filter(c -> continentOf(continents.value(), c, IDX_COUNTRY, IDX_ISO) != null)
 				.map(c -> {
 					// GES : exactement 3 décimales, converti en entier
 					int ghg = -1;
@@ -119,7 +118,8 @@ public class Main {
 					return new Tuple4<String, String, String, Long>(
 						continentOf(continents.value(), c, IDX_COUNTRY, IDX_ISO), c[IDX_COUNTRY], c[IDX_YEAR], ratio);
 				})
-				.filter(c -> c._4() > 0);
+				// continent inconnu (null) ou découplage invalide -> écarté
+				.filter(c -> c._1() != null && c._4() > 0);
 
 			System.out.println();
 			System.out.printf("%-15s | %-20s | %-15s | %-15s | %s%n",
